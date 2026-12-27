@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KnowledgeHub · 随身学习</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#183f36;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:530px;margin:auto;padding:20px 16px 42px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header{font:600 15px Georgia;letter-spacing:.6px;margin:0 3px 18px}small,summary,footer,output{font:13px/1.6 system-ui;color:#50675e}
+article{position:relative;background:#154b40;color:#fffdf1;padding:22px;border-radius:20px;box-shadow:0 6px 18px #183f3612}
+svg{position:absolute;right:16px;top:12px;width:64px}
+.kicker{color:#e5d99e;font-size:13px;letter-spacing:1px}
+h1{font:600 clamp(22px,5.8vw,28px)/1.45 Georgia,"Songti SC",serif;margin:22px 0 10px;text-wrap:balance}
+p{margin:6px 0 12px}aside{border-top:1px solid #ffffff35;padding-top:12px;font-size:15px;color:#e9f2ec}
+b{color:#ffe59e;margin-right:8px}details{margin:4px 4px 12px;font-size:13px;overflow-wrap:anywhere}summary{cursor:pointer;padding:11px 0}
+label{font-weight:700;font-size:19px}textarea{resize:vertical;width:100%;border:1px solid #bbc9be;border-radius:14px;padding:13px;background:#fffefa;color:inherit;font:inherit;display:block}
+:focus-visible{outline:3px solid #c68a3c;outline-offset:2px}
+button{border:none;background:#154b40;color:white;font:600 16px system-ui;border-radius:12px;min-height:48px;cursor:pointer}
+#save{width:100%;margin:12px 0 4px}#download{color:#154b40;background:none;font-size:14px;white-space:nowrap}
+output{display:block;text-align:center}button:disabled{opacity:.55}
+</style>
+<main>
+<header>KnowledgeHub <small>随身学习</small></header>
+<section id="welcome" hidden>
+<h1>带上一张学习卡</h1>
+<p>选择手机里的卡片 JSON 文件。卡片和想法只保存在当前浏览器，无需登录。</p>
+<input type="file" id="pick" style="max-width:100%">
+<output id="message"></output></section>
+<div id="reader" hidden>
+<article>
+<svg viewBox="0 0 76 54" fill="none" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
+<path d="M34 12h22a15 15 0 0 1 9 27l2 10-12-7H34a15 15 0 0 1 0-30" stroke="#a5c9b3"/>
+<path d="M19 3h20a15 15 0 0 1 0 30H24L10 41l3-9A15 15 0 0 1 19 3" fill="#f4d687"/>
+<path d="M17 15h23M17 22h15" stroke="#154b40"/></svg>
+<div class="kicker">01　<span id="lesson"></span></div>
+<h1 id="title"></h1><p id="idea"></p>
+<aside><b>试一试</b><span id="example"></span></aside>
+</article>
+<details><summary>查看出处与时间</summary>本课转写片段<br><span id="source"></span><br>依据未校对转写概括。例子和反思问题为自拟练习。</details>
+<div class="row"><label for="note">我的想法</label><small id="count"></small></div>
+<p id="question"></p>
+<textarea id="note" rows="3" maxlength="500" aria-describedby="question" placeholder="写一句，或用输入法语音说一句……"></textarea>
+<button id="save">保存想法</button>
+<output id="status" role="status"></output>
+<footer>仅保存在当前浏览器，清除数据会丢失。<button id="download">导出文本</button></footer>
+<details id="network" hidden><summary>手机连接测试</summary>
+<p>连续读取本页 5 次，不会刷新页面或上传想法。可分别在 Wi-Fi 和移动网络下测试。</p>
+<button id="check" style="padding:0 20px">测试连接</button>
+<output id="result" aria-live="polite"></output></details>
+<div id="take" hidden style="text-align:center"><a href="index.html" download="KnowledgeHub.html">下载离线网页</a>　<a href="#" id="json" download="card.json">下载卡片</a><small style="display:block">下载不含想法，请单独导出。</small></div>
+</div><small id="offline" style="display:block;text-align:center"></small></main>
+<script>
+const embedded=null;
+const el=id=>document.getElementById(id);
+const slot='KnowledgeHub.card.v1';
+function valid(c){
+ return c && ['id','lesson','title','idea','example','question','source'].every(k=>typeof c[k]==='string' && c[k].trim());
+}
+if(embedded){
+ show(embedded);
+ el('take').hidden=location.protocol!=='http:';
+ el('json').href=URL.createObjectURL(new Blob([JSON.stringify(embedded,null,2)],{type:'application/json'}));
+}else{
+ el('welcome').hidden=false;
+ try{const last=JSON.parse(localStorage.getItem(slot));if(valid(last))show(last)}
+ catch{el('message').textContent='请重新选择卡片，检查浏览器存储权限。'}
+ el('pick').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;
+  try{
+   if(f.size>65536)throw Error();
+   const c=JSON.parse((await f.text()).replace(/^\uFEFF/,''));
+   if(!valid(c))throw Error();
+   localStorage.setItem(slot,JSON.stringify(c));
+   show(c);
+  }catch{el('message').textContent='导入失败，请检查卡片格式和浏览器存储权限。'}
+ };
+ if('serviceWorker' in navigator && window.isSecureContext){
+  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
+  .then(()=>el('offline').textContent='离线页面已缓存，可断网重开验证')
+  .catch(()=>el('offline').textContent='未完成离线缓存，请联网重试');
+ }else el('offline').textContent='请用支持离线缓存的浏览器通过 HTTPS 打开';
+}
+function show(card){
+ el('reader').hidden=false;
+ el('welcome').hidden=true;
+for(const field of ['lesson','title','idea','example','question','source'])el(field).textContent=card[field];
+const note=el('note'), save=el('save'), statusBox=el('status'), key='KnowledgeHub.v1.'+card.id;
+let saved='', warning='';
+try{saved=localStorage.getItem(key)||'';note.value=saved}
+catch{warning='无法读取浏览器存储，请导出文本留存。'}
+function render(){
+ const empty=!note.value.trim(), changed=note.value!==saved;
+ el('count').textContent=note.value.length+' / 500';
+ save.disabled=empty||!changed;
+ el('download').disabled=empty;
+ save.textContent=saved?'更新想法':'保存想法';
+ statusBox.textContent=warning||(changed?(empty?'内容为空，原记录仍保留':'有未保存的修改'):saved?'已保存到此浏览器':'');
+}
+note.oninput=render;
+save.onclick=()=>{
+ if(!note.value.trim())return;
+ try{
+ localStorage.setItem(key,note.value);
+ saved=note.value;warning='';
+ }catch{warning='保存失败，请导出文本留存。'}
+ render();
+};
+el('download').onclick=()=>{
+ const a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([card.lesson+' · '+card.title+'\n\n'+note.value],{type:'text/plain;charset=utf-8'}));
+ a.download='KnowledgeHub-我的想法.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+};
+render();
+if(embedded && /^https?:$/.test(location.protocol)){
+ el('network').hidden=false;
+ el('check').onclick=async()=>{
+  const button=el('check'), result=el('result'), times=[];
+  button.disabled=true;
+  for(let i=1;i<=5;i++){
+   result.textContent='正在测试 '+i+' / 5';
+   const ctrl=new AbortController(), start=performance.now();
+   const timer=setTimeout(()=>ctrl.abort(),5000);
+   try{
+    const response=await fetch(location.pathname,{cache:'no-store',signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
+    if(response.ok && (await response.text()).includes(card.id))times.push(Math.round(performance.now()-start));
+   }catch{}finally{clearTimeout(timer)}
+   if(i<5)await new Promise(resolve=>setTimeout(resolve,1000));
+  }
+  result.textContent='成功 '+times.length+' / 5'+(times.length?' · 最慢 '+Math.max(...times)+' 毫秒':' · 请检查电脑服务和网络');
+  button.disabled=false;
+ };
+}
+}</script></html>
