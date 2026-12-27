@@ -20,11 +20,11 @@ output{display:block;text-align:center}button:disabled{opacity:.55}
 </style>
 <main>
 <header>KnowledgeHub <small>随身学习</small></header>
-<section id="welcome" hidden>
-<h1>带上一张学习卡</h1>
+<details id="welcome" hidden>
+<summary>导入自己的学习卡</summary>
 <p>选择手机里的卡片 JSON 文件。卡片和想法只保存在当前浏览器，无需登录。</p>
 <input type="file" id="pick" style="max-width:100%">
-<output id="message"></output></section>
+<output id="message"></output></details>
 <div id="reader" hidden>
 <article>
 <svg viewBox="0 0 76 54" fill="none" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
@@ -35,7 +35,7 @@ output{display:block;text-align:center}button:disabled{opacity:.55}
 <h1 id="title"></h1><p id="idea"></p>
 <aside><b>试一试</b><span id="example"></span></aside>
 </article>
-<details><summary>查看出处与时间</summary>本课转写片段<br><span id="source"></span><br>依据未校对转写概括。例子和反思问题为自拟练习。</details>
+<details><summary>查看出处</summary><span id="source"></span><br><span id="source-context">依据未校对转写概括。例子和反思问题为自拟练习。</span></details>
 <div class="row"><label for="note">我的想法</label><small id="count"></small></div>
 <p id="question"></p>
 <textarea id="note" rows="3" maxlength="500" aria-describedby="question" placeholder="写一句，或用输入法语音说一句……"></textarea>
@@ -50,6 +50,7 @@ output{display:block;text-align:center}button:disabled{opacity:.55}
 </div><small id="offline" style="display:block;text-align:center"></small></main>
 <script>
 const embedded=null;
+const demo={"id": "public-demo-one-sentence", "lesson": "随身学习示例", "title": "给明天的自己留一句话", "idea": "读完一段内容，试着用一句自己的话写下它让你想到了什么。回看时，这句话能帮你找回当时的思路。", "example": "把“我要多记笔记”写具体一点：“等车时读完一张卡，就留一句自己能用上的话。”", "question": "今天有什么值得留给明天的自己？", "source": "KnowledgeHub 自拟练习"};
 const el=id=>document.getElementById(id);
 const slot='KnowledgeHub.card.v1';
 function valid(c){
@@ -61,17 +62,26 @@ if(embedded){
  el('json').href=URL.createObjectURL(new Blob([JSON.stringify(embedded,null,2)],{type:'application/json'}));
 }else{
  el('welcome').hidden=false;
- try{const last=JSON.parse(localStorage.getItem(slot));if(valid(last))show(last)}
+ let initial=demo;
+ try{const last=JSON.parse(localStorage.getItem(slot));if(valid(last))initial=last}
  catch{el('message').textContent='请重新选择卡片，检查浏览器存储权限。'}
+ show(initial);
  el('pick').onchange=async e=>{
   const f=e.target.files[0];if(!f)return;
   try{
    if(f.size>65536)throw Error();
    const c=JSON.parse((await f.text()).replace(/^\uFEFF/,''));
    if(!valid(c))throw Error();
+   const currentNote=el('note');
+   if(currentNote.value!==currentNote.defaultValue){
+    el('message').textContent='请先保存这条想法，再导入另一张卡。';
+    return;
+   }
    localStorage.setItem(slot,JSON.stringify(c));
    show(c);
+   el('message').textContent='卡片已导入。';
   }catch{el('message').textContent='导入失败，请检查卡片格式和浏览器存储权限。'}
+  finally{e.target.value=''}
  };
  if('serviceWorker' in navigator && window.isSecureContext){
   navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
@@ -81,12 +91,14 @@ if(embedded){
 }
 function show(card){
  el('reader').hidden=false;
- el('welcome').hidden=true;
+ el('source-context').hidden=card.id===demo?.id;
 for(const field of ['lesson','title','idea','example','question','source'])el(field).textContent=card[field];
 const note=el('note'), save=el('save'), statusBox=el('status'), key='KnowledgeHub.v1.'+card.id;
 let saved='', warning='';
-try{saved=localStorage.getItem(key)||'';note.value=saved}
+try{saved=localStorage.getItem(key)||''}
 catch{warning='无法读取浏览器存储，请导出文本留存。'}
+note.defaultValue=saved;
+note.value=saved;
 function render(){
  const empty=!note.value.trim(), changed=note.value!==saved;
  el('count').textContent=note.value.length+' / 500';
@@ -100,7 +112,7 @@ save.onclick=()=>{
  if(!note.value.trim())return;
  try{
  localStorage.setItem(key,note.value);
- saved=note.value;warning='';
+ saved=note.value;note.defaultValue=saved;warning='';
  }catch{warning='保存失败，请导出文本留存。'}
  render();
 };
@@ -130,3 +142,4 @@ if(embedded && /^https?:$/.test(location.protocol)){
  };
 }
 }</script></html>
+
