@@ -37,6 +37,18 @@ textarea{resize:vertical}
 #notice{position:sticky;top:6px;background:#ffedbd;padding:10px;border-radius:10px;z-index:1}
 #notice:empty{display:none}
 label{font-weight:bold}a{color:#1a644f}
+.reading{margin:16px 0 24px;line-height:1.92;overflow-wrap:anywhere}
+.reading h3{font-size:18px;margin:20px 0 6px;line-height:1.55}
+.reading small{font-size:12px;font-weight:400;white-space:nowrap;display:block}
+.reading p{margin-bottom:10px}
+.reading details{border-left:3px solid #cca861;padding-left:13px}
+.jump{display:flex;align-items:center;gap:16px;flex-wrap:wrap;border-bottom:1px solid #d6ddd1}
+.jump a{font-weight:600;text-decoration:none;padding:9px 0;font-size:15px}
+.jump button{margin-left:auto}
+#practice,#reflection,#reading{scroll-margin-top:14px}
+#reflection{border-top:1px solid #ccd8cc;margin:26px 0 20px;padding-top:20px}
+#reflection button{width:100%}
+#reflection small{display:block}
 </style>
 <main>
 <header><strong>KnowledgeHub</strong><small id="score"></small></header>
@@ -47,7 +59,7 @@ label{font-weight:bold}a{color:#1a644f}
 </main>
 <script>
 const embedded=null;
-const lessons=[["008", "清晰表达", "00–10", "改写一句抱怨", "你怎么又没回消息？", "听到“你怎么又……”时，对方很容易先解释上次为什么没回。想一想，你等这条消息，是为了做哪个决定？把那个决定说出来，再给一个能回答的请求。", "“你从来不回我” → “我六点要订位，五点半前能告诉我你来不来吗？”", "挑一句最近说过的抱怨。写下原话，再改成一个对方今天就能回应的请求。", "读完能知道要做什么、什么时候做，也允许对方说做不到。", "把抱怨改成请求，只改一句话"], ["006", "倾听", "04–09", "接住一句话", "先把建议放一放", "别人说“我不想去上班了”，你准备好的解决方案可能让故事停在第一句。先复述你听到的部分，给对方留出纠正和补充的机会。", "朋友说“做了两周又要重来”。试着接一句：“两周的心血像是白费了，你最难受的是这个吗？”", "写一段两行对话。第一行是朋友的烦恼，第二行是你的回应，暂时不出主意。", "试着删去“你应该”。对方还能顺着你的回应往下讲吗？", "朋友喊累时，先别急着出主意"], ["020", "职场沟通", "00–03", "模拟工作交接", "一句“把数据发我”，藏着几个坑？", "同一张报表，财务关心到账，运营关心下单。接任务时先问数据用来决定什么，再核实范围和交付时间。", "“明早开店会要排班，我按近四周每小时到店人数统计，今晚六点发，合适吗？”", "把一条含糊的工作消息改成一段可以直接发出去的确认信息。", "用途、口径和截止时间，接收者能从消息里圈出来吗？", "做报表前，先问这三个问题"], ["007", "有效提问", "00–09", "拆解一次误会", "对方没回，等于不同意吗？", "消息已读是能看到的事。“他不同意”是其中一种解释。补足信息的提问，能让你在做决定之前先验证猜测。", "“你为什么反对？”换成“上次提的两个选项，你现在更倾向哪个？还有别的考虑吗？”", "写出一个最近的猜测，再写一个能检验它的问题。", "如果对方其实赞同，这个问题也能让他自然回答吗？", "已读没回之后，别替对方写答案"], ["014", "非暴力沟通", "13–20", "做一次现场记录", "摄像机拍得到“不尊重”吗？", "评价把许多细节压成一个结论。想谈清一件事，可以先用双方都能核对的动作、时间和次数开头。", "“你不尊重人” → “刚才我介绍预算时，你两次在我说完前开始介绍进度。”", "用摄像机视角写一件不愉快的小事，再单独写下你当时的感受。", "把感受遮住，前半句还包含对动机的推测吗？", "发生了什么，和我怎么想，分两行写"], ["019", "亲子沟通", "00–03", "设计一次暂停", "快要脱口而出的那句话", "着急和开口之间可以有一点间隔。先觉察自己的反应，再决定此刻需要说什么。可以拿家里的一个小场景预演。", "孩子碰翻水杯。先停一下：“我有点急。我们先把桌子擦干，再看看书有没有湿。”", "写出你下意识会说的一句话，再给自己设计一个暂停动作和一句替代说法。", "替代说法能让孩子知道眼下可以一起做什么吗？", "水杯打翻后的头三秒"], ["001", "沟通与反馈", "01:15–01:29", "做一次小实验", "说完以后，对方听到了什么？", "表达完自己的想法，听一下对方准备怎样做。对方的反馈能让双方在行动前发现理解上的差异。", "两个人都答应“早点出门”，一个想七点，一个想八点。问一句“咱们几点在楼下碰头？”", "今天找一次约定，请对方说说具体安排。记录你原先的理解和对方的回答。", "两人的理解有什么相同和不同？下次准备怎样确认？", "我们都说早点，结果差了一小时"]];
+const lessons=[["008", "清晰表达", "00–10", "改写一句抱怨", "你怎么又没回消息？", "听到“你怎么又……”时，对方很容易先解释上次为什么没回。想一想，你等这条消息，是为了做哪个决定？把那个决定说出来，再给一个能回答的请求。", "“你从来不回我” → “我六点要订位，五点半前能告诉我你来不来吗？”", "挑一句最近说过的抱怨。写下原话，再改成一个对方今天就能回应的请求。", "读完能知道要做什么、什么时候做，也允许对方说做不到。", "把抱怨改成请求，只改一句话", {"name": "学会清晰表达", "sections": [["00–10", "从一句抱怨里找到愿望", "“你怎么天天加班？”背后可能是想一起吃顿饭，也可能是独自照看孩子太累。这两个愿望需要的行动很不同。先问自己：如果对方今晚按时回家，我最希望接下来发生什么？"], ["00–10", "给愿望多留一条路", "如果想要的是两个人安静聊一会儿，晚饭、散步、睡前十分钟都可能合适。先想两种办法，再提出其中一种。对方拒绝某个时间时，你还有别的安排可以谈。"], ["22–27", "让对方知道怎样回应", "把“总是”“从来”换成对方能确认的情形。接着讲感受和需要，最后提出一个具体动作。例如：“这周我们还没坐下来聊过，我有点失落。周四晚饭后能一起走二十分钟吗？”", "如果对方说周四要值班，可以问哪个时间合适。你如何回应对方的拒绝，往往比句尾有没有“好吗”更能说明这是一次商量。"]], "reflect": "刚才那句抱怨背后，你最在意什么？还有哪种办法也能满足它？"}], ["006", "倾听", "04–09", "接住一句话", "先把建议放一放", "别人说“我不想去上班了”，你准备好的解决方案可能让故事停在第一句。先复述你听到的部分，给对方留出纠正和补充的机会。", "朋友说“做了两周又要重来”。试着接一句：“两周的心血像是白费了，你最难受的是这个吗？”", "写一段两行对话。第一行是朋友的烦恼，第二行是你的回应，暂时不出主意。", "试着删去“你应该”。对方还能顺着你的回应往下讲吗？", "朋友喊累时，先别急着出主意", {"name": "沟通，从倾听开始", "sections": [["04–09", "越急着帮忙，越容易漏听", "朋友说项目又要重做。你一边听一边准备告诉他如何留痕、怎样找主管谈。等他说到“这次最难的是带我的人也走了”，你可能还在想第一句话。试着留意自己从哪一刻开始准备答案。"], ["09–16", "给对方一个纠正你的机会", "抓住他重复的词，轻轻复述一遍。“你刚才说又要重来，这已经是第二次了？”等他说完再接。对方如果纠正你，说明这次核实帮你听到了原来漏掉的部分。"], ["26–30", "用三条线索听一段话", "课程用 3F 提醒我们留意事实、感受和关注点。事实是方案重做，感受也许是挫败，关注点则可能是担心没人接手。后面两项都需要对方确认。", "“听起来你最担心的是接下来没人一起扛，我听对了吗？”如果他回答“其实我只是想歇一天”，就顺着新信息继续聊。要给建议时，可以先问他愿不愿意一起想办法。"]], "reflect": "你通常最先听到事实、情绪还是对方的期待？哪一部分最容易被你猜错？"}], ["020", "职场沟通", "00–03", "模拟工作交接", "一句“把数据发我”，藏着几个坑？", "同一张报表，财务关心到账，运营关心下单。接任务时先问数据用来决定什么，再核实范围和交付时间。", "“明早开店会要排班，我按近四周每小时到店人数统计，今晚六点发，合适吗？”", "把一条含糊的工作消息改成一段可以直接发出去的确认信息。", "用途、口径和截止时间，接收者能从消息里圈出来吗？", "做报表前，先问这三个问题", {"name": "升级沟通能力，助力职场发展", "sections": [["00–03", "交付看似正确，为什么仍会返工？", "店长要一份“客流数据”。运营交了上月总人数，店长却想知道周末几点该多排一个人。两人用了同一个词，却各自省略了自己最熟悉的背景。先问这份数据将支持什么决定，就能确定要按月还是按小时看。"], ["27–36", "把目标拆到能动手的程度", "课程用 5W2H 检查任务信息。为什么做、做什么、谁负责、何时交、在哪里交、怎么做、需要多少资源。它适合用来找缺口，一条消息里可以只写影响结果的几项。", "比如“整理数据”可以拆成导出近四周记录、按星期和小时分组、标出高峰。再约定交付物是一张排班会上能直接看的表。"], ["27–36", "请接手的人讲讲第一步", "问“明白了吗”很容易只得到一个“嗯”。换成“你准备先取哪组数？”如果对方回答“先查订单量”，你就有机会在开工前补充：这次要安排接待人员，进店但没下单的人也算。"]], "reflect": "你最近一次返工源于目的、口径还是交付标准？下次你会提前确认哪一项？"}], ["007", "有效提问", "00–09", "拆解一次误会", "对方没回，等于不同意吗？", "消息已读是能看到的事。“他不同意”是其中一种解释。补足信息的提问，能让你在做决定之前先验证猜测。", "“你为什么反对？”换成“上次提的两个选项，你现在更倾向哪个？还有别的考虑吗？”", "写出一个最近的猜测，再写一个能检验它的问题。", "如果对方其实赞同，这个问题也能让他自然回答吗？", "已读没回之后，别替对方写答案", {"name": "善用问题解决问题", "sections": [["00–09", "问题里可能已经藏着结论", "同事迟迟没回方案。问“你为什么不同意”，会让对方先处理一个前提——他已经反对了。你手里确切的信息只有消息发出后还没收到答复。把空白留下来，才有机会听到意外的答案。"], ["09–14", "找出双方各自知道的事", "你知道周五要定方案，同事知道供应商刚改了报价。如果双方都以为对方知情，沉默就会有两种解释。先给出自己的背景：“周五要定预算，你那边还有什么信息要等？”"], ["14–31", "根据结果调整提问方向", "如果错过了截止时间，先问哪个环节比预计更慢，再问下一次愿意提前做哪一步。若这次按时交付，可以追问哪个动作最有帮助。前一组问题帮人找改法，后一组帮人发现可以重复的做法。", "试着一次只问一句。对方说“报价一直没到”时，先听完再决定要不要问下一步。"]], "reflect": "最近你把哪个推测当成了事实？如果答案与你的预期相反，你会改变什么决定？"}], ["014", "非暴力沟通", "13–20", "做一次现场记录", "摄像机拍得到“不尊重”吗？", "评价把许多细节压成一个结论。想谈清一件事，可以先用双方都能核对的动作、时间和次数开头。", "“你不尊重人” → “刚才我介绍预算时，你两次在我说完前开始介绍进度。”", "用摄像机视角写一件不愉快的小事，再单独写下你当时的感受。", "把感受遮住，前半句还包含对动机的推测吗？", "发生了什么，和我怎么想，分两行写", {"name": "非暴力沟通，让爱在关系中流动", "sections": [["09–13", "把一句话拆成四个部分", "课程用观察、感受、需要、请求来梳理一次冲突。先讲发生了什么，再讲自己的体验和在意的事，最后邀请对方做一个具体动作。卡住时，先挑最难说清的部分写。"], ["13–26", "观察和感受各有一个陷阱", "“他故意抢话”里的“故意”需要推测。“发言时我两次还没说完，他就接着讲”则能一起核对。同样，“我觉得你看不起我”包含对他人态度的判断。你可以再问自己，当时是难堪、紧张，还是失望？"], ["32–45", "把需要落在一个可协商的动作上", "你想要的是完整表达观点。可以说：“我刚才有点着急，担心预算依据没说清。能让我先用一分钟把两个数字讲完吗？”", "如果对方只有半分钟，仍然可以先报关键数字，再会后补资料。需要相对稳定，实现它的办法可以调整。"]], "reflect": "写出事实以后，你对当时的感受有了哪些更准确的描述？最希望对方理解什么？"}], ["019", "亲子沟通", "00–03", "设计一次暂停", "快要脱口而出的那句话", "着急和开口之间可以有一点间隔。先觉察自己的反应，再决定此刻需要说什么。可以拿家里的一个小场景预演。", "孩子碰翻水杯。先停一下：“我有点急。我们先把桌子擦干，再看看书有没有湿。”", "写出你下意识会说的一句话，再给自己设计一个暂停动作和一句替代说法。", "替代说法能让孩子知道眼下可以一起做什么吗？", "水杯打翻后的头三秒", {"name": "建立有效的沟通，提升亲子关系", "sections": [["00–03", "为什么总在事后后悔？", "孩子碰翻水杯，水流向桌上的书。你听见自己说：“跟你说多少次了！”这句话可能很熟，甚至和小时候大人对你说的一样。着急时，熟悉的说法很容易先跑出来。", "先把这一瞬间拆开。看得见的是水洒了，脑中冒出来的是“他又没听我的”，身体的反应可能是声音变高。试着在声音变高时停一拍，把手伸向抹布。你仍然很急，也可以选择先做一件有用的事。"], ["06–13", "先弄清谁遇到了困难", "同一杯水，可能带来三种对话。孩子的画湿了，他很难过，你可以先听他说：“你画了好久，看到颜色化开了，很心疼吧？”如果他只想自己补画，给他一点时间。", "如果打湿的是你马上要交的材料，你有自己的困难要说清。要是画和材料都湿了，两个人都急，就先一起止住水，再商量各自需要什么帮助。判断谁受影响，决定了你先听、先说，还是一起想办法。"], ["13–22、31–35", "把标签换成孩子能理解的影响", "“你真粗心”谈的是孩子这个人。孩子可能忙着辩解“是袖子碰的”，桌上的水还在流。试试课里的“我信息”，交代看见的行为、自己的感受和具体影响。", "“水流到我的材料上了，我有点急，等会儿开会还要用。你能帮我拿条干毛巾吗？”这里的请求是额外的一步，让孩子知道怎么帮忙。只把开头换成“我觉得你很粗心”，评价依然在。"], ["35–42", "孩子反驳时，把话交还给他", "孩子说：“你只管你的纸，我的画也湿了！”这时再解释材料多重要，很可能让双方争起谁更委屈。先回应一句：“你也想赶紧救那幅画，对吗？”等他回答，再一起分工。", "等桌面收好，可以让孩子一起想下次怎么摆杯子。每人提个办法，选一个试几天，再看看好不好用。一次暂停的价值，在于两个人都能重新参与解决眼前的事。"]], "reflect": "想想你最容易脱口而出的那句话。当时你在担心什么？如果孩子也有困难，你会怎么听他讲？"}], ["001", "沟通与反馈", "01:15–01:29", "做一次小实验", "说完以后，对方听到了什么？", "表达完自己的想法，听一下对方准备怎样做。对方的反馈能让双方在行动前发现理解上的差异。", "两个人都答应“早点出门”，一个想七点，一个想八点。问一句“咱们几点在楼下碰头？”", "今天找一次约定，请对方说说具体安排。记录你原先的理解和对方的回答。", "两人的理解有什么相同和不同？下次准备怎样确认？", "我们都说早点，结果差了一小时", {"name": "沟通无处不在", "sections": [["00–06", "沟通从心里的那句话开始", "出门前，你先想“今天不能迟到”，又估算路程，决定提前半小时走。课程把这种内部商量也放进沟通的范围。问题在于，心里的推算很完整，说出口却只剩“明天早点”。"], ["00–06", "听见同一句话，脑中可能有两幅画面", "你想到的是七点到车站，朋友想到的是七点起床。点头、回复“好的”都提供了反馈，却还看不出双方对安排的理解。问一句“你打算几点到站”，把对方脑中的画面请出来。"], ["33–38", "用共同目标接住分歧", "如果朋友说八点，先说明共同目标：“我们要赶八点十分的车，我担心过安检来不及。”再提出自己能做的事：“我来查进站要多久，你看一下最早的地铁。”", "这一步把争论从“谁说过七点”带回到“怎样都赶得上车”。最后再互相确认碰头的时间和地点，看看讨论有没有落实到行动。"]], "reflect": "有哪一次，你以为自己已经讲得很清楚？现在回想，哪一步推算只在自己心里发生过？"}]];
 const $=id=>document.getElementById(id);
 const view=$('view');
 const tabs=['今日','课程','记录','创作'];
@@ -58,8 +70,8 @@ const uid=()=>Date.now()+'-'+Math.random().toString(36).slice(2);
 const valid=c=>c&&['id','lesson','title','idea','example','question','source'].every(k=>typeof c[k]==='string'&&c[k].trim());
 let state={cards:[],entries:[],drafts:{},posts:[]};
 let ready=true;
-const core=lessons.map(([number,lesson,time,task,title,idea,example,question,check,headline])=>({
- id:number==='001'?'communication-001-feedback':'comm-'+number,lesson,title,idea,example,question,check,task,headline,
+const core=lessons.map(([number,lesson,time,task,title,idea,example,question,check,headline,reading])=>({
+ id:number==='001'?'communication-001-feedback':'comm-'+number,lesson,title,idea,example,question,check,task,headline,reading,number,
  source:'沟通课 · 第 '+Number(number)+' 课 · '+time+(number==='001'?'':' 分钟')+'。依据未校对笔记整理，场景为自拟练习。'
 }));
 function message(text){$('notice').textContent=text}
@@ -73,11 +85,17 @@ function persist(next){
 }
 function cards(){
  const all=new Map();
- for(const c of [...core,...(embedded||[]),...state.cards])if(valid(c))all.set(c.id,c);
+ for(const c of [...core,...(embedded||[]),...state.cards])if(valid(c)){
+  const original=all.get(c.id);
+  const merged={...original,...c};
+  if(original?.reading)merged.reading=original.reading;
+  all.set(c.id,merged);
+ }
  return [...all.values()];
 }
 function cardById(id){return cards().find(c=>c.id===id)}
 function entries(id){return state.entries.filter(e=>e.card===id)}
+function practiced(id){return entries(id).some(e=>e.type!=='心得')}
 try{
  const prior=localStorage.getItem(key);
  if(prior)state=JSON.parse(prior);
@@ -97,9 +115,11 @@ function daily(){
  const date=new Date();
  const start=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000)%list.length;
  const order=list.slice(start).concat(list.slice(0,start));
- return order.find(c=>!entries(c.id).length)||order[0];
+ return order.find(c=>!practiced(c.id))||order[0];
 }
-let current=state.drafts.active&&cardById(state.drafts.active)&&state.drafts['note:'+state.drafts.active]?cardById(state.drafts.active):daily();
+let current=state.drafts.active&&cardById(state.drafts.active)&&(state.drafts['note:'+state.drafts.active]||state.drafts['insight:'+state.drafts.active])?cardById(state.drafts.active):daily();
+const requested=new URLSearchParams(location.search).get('lesson');
+if(requested)current=cardById(requested)||current;
 function download(name,content,type='text/plain;charset=utf-8'){
  const link=document.createElement('a');
  link.href=URL.createObjectURL(new Blob([content],{type}));
@@ -109,9 +129,9 @@ function download(name,content,type='text/plain;charset=utf-8'){
 }
 function bind(id,fn){$(id).onclick=fn}
 function openTab(tab){
- if(!ready&&$('note')?.value){message('请先复制未保存的文字。');return}
+ if(!ready&&($('note')?.value||$('insight')?.value)){message('请先复制未保存的文字。');return}
  if(ready)message('');
- const total=cards().filter(c=>entries(c.id).length).length;
+ const total=cards().filter(c=>practiced(c.id)).length;
  $('score').textContent=total+' 课已练 · '+state.entries.length+' 条记录';
  $('nav').innerHTML=tabs.map((t,i)=>'<button class="'+(i===tab?'on':'')+'">'+t+'</button>').join('');
  [...$('nav').children].forEach((b,i)=>b.onclick=()=>{if(!i)current=cardById(state.drafts.active)||daily();openTab(i)});
@@ -120,8 +140,20 @@ function openTab(tab){
  window.scrollTo(0,0);
 }
 function go(c){current=c;openTab(0)}
+function readingHTML(c){
+ const sections=c.reading?.sections;
+ if(!Array.isArray(sections)||!sections.every(part=>Array.isArray(part)&&part.length>=3))return '';
+ const body=sections.map(([time,title,...paragraphs])=>
+  `<h3>${escapeHTML(title)}<small>${time?"原课 "+escapeHTML(time)+" 分钟":"本地精讲笔记"}</small></h3>`+
+  paragraphs.map(text=>`<p>${escapeHTML(text)}</p>`).join('')
+ ).join('');
+ return `<section class="reading" id="reading">
+ <small>${c.number?"沟通课 · 第 "+escapeHTML(c.number)+" 课":escapeHTML(c.lesson)}　/　选段精读</small>
+ <h2>${escapeHTML(c.reading.name)}</h2>${body}
+ <details><summary>查看整理依据</summary>根据本地未校对的精讲笔记选编。时间对应原课段落，场景与对话为改写示例。</details></section>`;
+}
 function study(){
- const c=current, previous=entries(c.id), done=cards().filter(x=>entries(x.id).length).length;
+ const c=current, previous=entries(c.id), done=cards().filter(x=>practiced(x.id)).length;
  const draftKey='note:'+c.id;
  const today=state.entries.filter(e=>e.date===day()).length;
  view.innerHTML=`
@@ -130,39 +162,66 @@ function study(){
  <article><small>${escapeHTML(c.lesson)}　·　${escapeHTML(c.task||'随手练习')}</small>
  <h1>${escapeHTML(c.title)}</h1><div class="text">${escapeHTML(c.idea)}</div>
  <aside><b>场景</b>${escapeHTML(c.example)}</aside></article>
- <div class="row"><details><summary>课程出处</summary>${escapeHTML(c.source)}</details><button class="link" id="next">换一课 →</button></div>
- <h2>${previous.length?'再试一次':'动手练习'}</h2>
+ <div class="jump">
+ ${c.reading?'<a href="#reading">读课程</a>':'<details><summary>课程出处</summary>'+escapeHTML(c.source)+'</details>'}
+ <a href="#practice">做练习</a><a href="#reflection">写心得</a><button class="link" id="next">换一课 →</button></div>
+ ${readingHTML(c)}
+ <section id="practice"><h2>动手练习</h2>
  <p>${escapeHTML(c.question)}</p>
- <div class="row"><select id="type" aria-label="记录类型"><option>作业</option><option>心得</option><option>实践反馈</option></select><small id="hint"></small></div>
- <textarea id="note" rows="4" aria-label="我的回答" placeholder="用自己的话写下来，也可以用输入法语音记录"></textarea>
- <button id="save" style="width:100%">${previous.length?'追加一条记录':'提交并完成本课'}</button>
- <div id="result"></div><h3 style="margin-top:22px">本课记录 · ${previous.length}</h3>`;
- $('note').value=state.drafts[draftKey]||'';
- $('type').value=state.drafts['type:'+c.id]||'作业';
- $('save').disabled=!$('note').value.trim();
- $('note').oninput=$('type').onchange=()=>{
-  const value=$('note').value;
-  $('save').disabled=!value.trim();
-  const drafts={...state.drafts,[draftKey]:value,['type:'+c.id]:$('type').value,active:value?c.id:null};
-  $('hint').textContent=persist({...state,drafts})&&value?'草稿已存':'';
- };
+ <div class="row"><select id="type" aria-label="记录类型"><option>作业</option><option>实践反馈</option></select><small id="hint"></small></div>
+ <textarea id="note" rows="4" aria-label="我的回答" placeholder="写下你的做法，或用输入法语音记录"></textarea>
+ <button id="save" style="width:100%">提交练习</button>
+ <div id="result"></div></section>
+ <section id="reflection"><h2>我的心得</h2>
+ <p>${escapeHTML(c.reading?.reflect||'这节课让你想起了什么？下次你准备试试哪种做法？')}</p>
+ <textarea id="insight" rows="4" aria-label="我的心得" placeholder="记下新的理解、疑问或一次亲身经历"></textarea>
+ <small id="insightHint"></small><button class="secondary" id="saveInsight">保存心得</button>
+ <div id="insightResult"></div></section>
+ <h3>本课记录 · ${previous.length}</h3>`;
+ const oldInsight=state.drafts['type:'+c.id]==='心得';
+ const reflectKey='insight:'+c.id;
+ $('note').value=oldInsight?'':state.drafts[draftKey]||'';
+ $('insight').value=state.drafts[reflectKey]||(oldInsight?state.drafts[draftKey]:'')||'';
+ $('type').value=oldInsight?'作业':state.drafts['type:'+c.id]||'作业';
+ function draftValues(){
+  const answer=$('note').value,thought=$('insight').value;
+  return {...state.drafts,[draftKey]:answer,[reflectKey]:thought,['type:'+c.id]:$('type').value,active:answer||thought?c.id:null};
+ }
+ function wireField(field,button,hint){
+  const input=$(field);
+  $(button).disabled=!input.value.trim();
+  input.oninput=()=>{
+   $(button).disabled=!input.value.trim();
+   $(hint).textContent=persist({...state,drafts:draftValues()})&&input.value?'草稿已存':'';
+  };
+ }
+ wireField('note','save','hint');
+ wireField('insight','saveInsight','insightHint');
+ $('type').onchange=$('note').oninput;
  bind('next',()=>{
   const list=cards();
   go(list[(list.findIndex(x=>x.id===c.id)+1)%list.length]);
  });
- bind('save',()=>{
-  const text=$('note').value.trim();
+ function submit(isInsight){
+  const text=$(isInsight?'insight':'note').value.trim();
   if(!text)return;
-  const entry={id:uid(),card:c.id,title:c.title,date:day(),time:new Date().toLocaleTimeString('zh-CN'),text,type:$('type').value};
-  const drafts={...state.drafts,[draftKey]:'',active:null};
+  const type=isInsight?'心得':$('type').value;
+  const entry={id:uid(),card:c.id,title:c.title,date:day(),time:new Date().toLocaleTimeString('zh-CN'),text,type};
+  const drafts=draftValues();
+  drafts[isInsight?reflectKey:draftKey]='';
+  drafts.active=drafts[draftKey]||drafts[reflectKey]?c.id:null;
   if(!persist({...state,entries:[entry,...state.entries],drafts}))return;
   go(c);
-  $('result').innerHTML=`<div class="box"><h3>已保存第 ${previous.length+1} 条 · ${escapeHTML(c.lesson)}</h3>
-  <p>${escapeHTML(c.check||'下一次，你想做出什么改变？')}</p><button id="create">把这条写成图文</button> <button class="link" id="more">继续学习</button></div>`;
+  const result=$(isInsight?'insightResult':'result');
+  result.innerHTML=`<div class="box"><h3>${type}已保存 · 本课共 ${previous.length+1} 条</h3>
+  <p>${escapeHTML(isInsight?text:c.check||'下一次，你想做出什么改变？')}</p>
+  <button id="create">把这条写成图文</button> <button class="link" id="more">继续学习</button></div>`;
   bind('create',()=>compose(entry));
   bind('more',()=>go(daily()));
-  $('result').scrollIntoView({block:'center'});
- });
+  result.scrollIntoView({block:'center'});
+ }
+ bind('save',()=>submit(false));
+ bind('saveInsight',()=>submit(true));
  previous.forEach(addEntry);
 }
 function addEntry(e){
@@ -193,8 +252,8 @@ function catalog(){
   const box=document.createElement('div');
   box.className='box';
   const n=entries(c.id).length;
-  box.innerHTML=`<small>${escapeHTML(c.lesson)} · ${n?'已提交 '+n+' 次':'待练习'}${state.drafts['note:'+c.id]?' · 有草稿':''}</small><h3>${escapeHTML(c.title)}</h3>
-  <button>${n?'复习与记录':'去练习'}</button> <button class="link">下载卡片</button>`;
+  box.innerHTML=`<small>${escapeHTML(c.lesson)} · ${practiced(c.id)?'已练习 · '+n+' 条记录':n?'已有心得 · 待练习':'待练习'}${(state.drafts['note:'+c.id]||state.drafts['insight:'+c.id])?' · 有草稿':''}</small><h3>${escapeHTML(c.title)}</h3>
+  <button>${n?'复习与记录':'学习与练习'}</button> <button class="link">下载卡片</button>`;
   box.children[2].onclick=()=>go(c);
   box.children[3].onclick=()=>download('card-'+c.id+'.json',JSON.stringify(c,null,2),'application/json');
   view.append(box);
