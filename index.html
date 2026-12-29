@@ -1,145 +1,292 @@
 <!doctype html>
-<html lang="zh-CN"><meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KnowledgeHub · 随身学习</title>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f6ee">
+<title>一日一练 · KnowledgeHub</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f4ec;color:#183f36;font:16px/1.7 system-ui,"Microsoft YaHei",sans-serif}
-main{max-width:530px;margin:auto;padding:20px 16px 42px}header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:8px}
-header{font:600 15px Georgia;letter-spacing:.6px;margin:0 3px 18px}small,summary,footer,output{font:13px/1.6 system-ui;color:#50675e}
-article{position:relative;background:#154b40;color:#fffdf1;padding:22px;border-radius:20px;box-shadow:0 6px 18px #183f3612}
-svg{position:absolute;right:16px;top:12px;width:64px}
-.kicker{color:#e5d99e;font-size:13px;letter-spacing:1px}
-h1{font:600 clamp(22px,5.8vw,28px)/1.45 Georgia,"Songti SC",serif;margin:22px 0 10px;text-wrap:balance}
-p{margin:6px 0 12px}aside{border-top:1px solid #ffffff35;padding-top:12px;font-size:15px;color:#e9f2ec}
-b{color:#ffe59e;margin-right:8px}details{margin:4px 4px 12px;font-size:13px;overflow-wrap:anywhere}summary{cursor:pointer;padding:11px 0}
-label{font-weight:700;font-size:19px}textarea{resize:vertical;width:100%;border:1px solid #bbc9be;border-radius:14px;padding:13px;background:#fffefa;color:inherit;font:inherit;display:block}
-:focus-visible{outline:3px solid #c68a3c;outline-offset:2px}
-button{border:none;background:#154b40;color:white;font:600 16px system-ui;border-radius:12px;min-height:48px;cursor:pointer}
-#save{width:100%;margin:12px 0 4px}#download{color:#154b40;background:none;font-size:14px;white-space:nowrap}
-output{display:block;text-align:center}button:disabled{opacity:.55}
+*{box-sizing:border-box}
+body{margin:0;background:#f7f5ee;color:#183c34;font:16px/1.75 system-ui,"Microsoft YaHei",sans-serif}
+main{max-width:610px;margin:auto;padding:18px 16px 55px}
+header,.row{display:flex;align-items:center;justify-content:space-between;gap:9px;flex-wrap:wrap}
+header strong{font: bold 20px Georgia}
+nav{display:grid;grid-template-columns:repeat(4,1fr);margin:19px 0;border-bottom:1px solid #ced7ce}
+nav button{background:none;color:#547168;border-radius:0;padding:8px 0}
+nav .on{box-shadow:inset 0 -3px #145444;color:#124839}
+button,select,input,textarea{font:inherit;color:inherit;max-width:100%}
+button,select{border:0;background:#165445;color:white;font-weight:600;border-radius:12px;padding:10px 16px;cursor:pointer;min-height:44px}
+button:active{transform:translateY(1px)}
+.secondary{background:#e3ede5;color:#185042}
+.link{background:none;color:#1c6350;padding:5px;font-size:14px}
+button:disabled{opacity:.45}
+h1,h2,h3,p{margin:0 0 12px}
+h1{font:700 clamp(24px,5.5vw,31px)/1.42 "Songti SC",serif;text-wrap:balance}
+h2{font-size:21px}h3{font-size:17px}
+small,summary,footer{color:#557167;font-size:14px}
+footer{margin-top:24px}
+summary{cursor:pointer;padding:9px 0}
+article{padding:22px;background:#124d40;color:#fffdf4;border-radius:20px;margin:10px 0 4px}
+article small{display:block;color:#f8d896;margin-bottom:12px;letter-spacing:1px}
+aside{border-top:1px solid #ffffff38;padding-top:13px;margin-top:16px;color:#ecf7ef}
+aside b{color:#f3d390;margin-right:9px}
+progress{display:block;accent-color:#23725b;width:100%;height:8px;margin:9px 0 16px}
+textarea,input[type=text]{background:#fffef9;border:1px solid #c1cdc3;padding:13px;border-radius:12px;width:100%;display:block;margin:9px 0 14px}
+textarea{resize:vertical}
+.box{padding:17px;border:1px solid #dce2d9;background:#fffef9;border-radius:15px;margin:12px 0;overflow-wrap:anywhere}
+.text{white-space:pre-wrap;overflow-wrap:anywhere}
+#notice{position:sticky;top:6px;background:#ffedbd;padding:10px;border-radius:10px;z-index:1}
+#notice:empty{display:none}
+label{font-weight:bold}a{color:#1a644f}
 </style>
 <main>
-<header>KnowledgeHub <small>随身学习</small></header>
-<details id="welcome" hidden>
-<summary>导入自己的学习卡</summary>
-<p>选择手机里的卡片 JSON 文件。卡片和想法只保存在当前浏览器，无需登录。</p>
-<input type="file" id="pick" style="max-width:100%">
-<output id="message"></output></details>
-<div id="reader" hidden>
-<article>
-<svg viewBox="0 0 76 54" fill="none" stroke-linejoin="round" stroke-width="2" aria-hidden="true">
-<path d="M34 12h22a15 15 0 0 1 9 27l2 10-12-7H34a15 15 0 0 1 0-30" stroke="#a5c9b3"/>
-<path d="M19 3h20a15 15 0 0 1 0 30H24L10 41l3-9A15 15 0 0 1 19 3" fill="#f4d687"/>
-<path d="M17 15h23M17 22h15" stroke="#154b40"/></svg>
-<div class="kicker">01　<span id="lesson"></span></div>
-<h1 id="title"></h1><p id="idea"></p>
-<aside><b>试一试</b><span id="example"></span></aside>
-</article>
-<details><summary>查看出处</summary><span id="source"></span><br><span id="source-context">依据未校对转写概括。例子和反思问题为自拟练习。</span></details>
-<div class="row"><label for="note">我的想法</label><small id="count"></small></div>
-<p id="question"></p>
-<textarea id="note" rows="3" maxlength="500" aria-describedby="question" placeholder="写一句，或用输入法语音说一句……"></textarea>
-<button id="save">保存想法</button>
-<output id="status" role="status"></output>
-<footer>仅保存在当前浏览器，清除数据会丢失。<button id="download">导出文本</button></footer>
-<details id="network" hidden><summary>手机连接测试</summary>
-<p>连续读取本页 5 次，不会刷新页面或上传想法。可分别在 Wi-Fi 和移动网络下测试。</p>
-<button id="check" style="padding:0 20px">测试连接</button>
-<output id="result" aria-live="polite"></output></details>
-<div id="take" hidden style="text-align:center"><a href="index.html" download="KnowledgeHub.html">下载离线网页</a>　<a href="#" id="json" download="card.json">下载卡片</a><small style="display:block">下载不含想法，请单独导出。</small></div>
-</div><small id="offline" style="display:block;text-align:center"></small></main>
+<header><strong>KnowledgeHub</strong><small id="score"></small></header>
+<nav id="nav"></nav>
+<div id="notice" role="status"></div>
+<section id="view"></section>
+<footer>记录保存在本浏览器，换设备前请到「记录」备份。<br><span id="offline"></span></footer>
+</main>
 <script>
 const embedded=null;
-const demo={"id": "public-demo-one-sentence", "lesson": "随身学习示例", "title": "给明天的自己留一句话", "idea": "读完一段内容，试着用一句自己的话写下它让你想到了什么。回看时，这句话能帮你找回当时的思路。", "example": "把“我要多记笔记”写具体一点：“等车时读完一张卡，就留一句自己能用上的话。”", "question": "今天有什么值得留给明天的自己？", "source": "KnowledgeHub 自拟练习"};
-const el=id=>document.getElementById(id);
-const slot='KnowledgeHub.card.v1';
-function valid(c){
- return c && ['id','lesson','title','idea','example','question','source'].every(k=>typeof c[k]==='string' && c[k].trim());
-}
-if(embedded){
- show(embedded);
- el('take').hidden=location.protocol!=='http:';
- el('json').href=URL.createObjectURL(new Blob([JSON.stringify(embedded,null,2)],{type:'application/json'}));
-}else{
- el('welcome').hidden=false;
- let initial=demo;
- try{const last=JSON.parse(localStorage.getItem(slot));if(valid(last))initial=last}
- catch{el('message').textContent='请重新选择卡片，检查浏览器存储权限。'}
- show(initial);
- el('pick').onchange=async e=>{
-  const f=e.target.files[0];if(!f)return;
-  try{
-   if(f.size>65536)throw Error();
-   const c=JSON.parse((await f.text()).replace(/^\uFEFF/,''));
-   if(!valid(c))throw Error();
-   const currentNote=el('note');
-   if(currentNote.value!==currentNote.defaultValue){
-    el('message').textContent='请先保存这条想法，再导入另一张卡。';
-    return;
-   }
-   localStorage.setItem(slot,JSON.stringify(c));
-   show(c);
-   el('message').textContent='卡片已导入。';
-  }catch{el('message').textContent='导入失败，请检查卡片格式和浏览器存储权限。'}
-  finally{e.target.value=''}
- };
- if('serviceWorker' in navigator && window.isSecureContext){
-  navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
-  .then(()=>el('offline').textContent='离线页面已缓存，可断网重开验证')
-  .catch(()=>el('offline').textContent='未完成离线缓存，请联网重试');
- }else el('offline').textContent='请用支持离线缓存的浏览器通过 HTTPS 打开';
-}
-function show(card){
- el('reader').hidden=false;
- el('source-context').hidden=card.id===demo?.id;
-for(const field of ['lesson','title','idea','example','question','source'])el(field).textContent=card[field];
-const note=el('note'), save=el('save'), statusBox=el('status'), key='KnowledgeHub.v1.'+card.id;
-let saved='', warning='';
-try{saved=localStorage.getItem(key)||''}
-catch{warning='无法读取浏览器存储，请导出文本留存。'}
-note.defaultValue=saved;
-note.value=saved;
-function render(){
- const empty=!note.value.trim(), changed=note.value!==saved;
- el('count').textContent=note.value.length+' / 500';
- save.disabled=empty||!changed;
- el('download').disabled=empty;
- save.textContent=saved?'更新想法':'保存想法';
- statusBox.textContent=warning||(changed?(empty?'内容为空，原记录仍保留':'有未保存的修改'):saved?'已保存到此浏览器':'');
-}
-note.oninput=render;
-save.onclick=()=>{
- if(!note.value.trim())return;
+const lessons=[["008", "清晰表达", "00–10", "改写一句抱怨", "你怎么又没回消息？", "听到“你怎么又……”时，对方很容易先解释上次为什么没回。想一想，你等这条消息，是为了做哪个决定？把那个决定说出来，再给一个能回答的请求。", "“你从来不回我” → “我六点要订位，五点半前能告诉我你来不来吗？”", "挑一句最近说过的抱怨。写下原话，再改成一个对方今天就能回应的请求。", "读完能知道要做什么、什么时候做，也允许对方说做不到。", "把抱怨改成请求，只改一句话"], ["006", "倾听", "04–09", "接住一句话", "先把建议放一放", "别人说“我不想去上班了”，你准备好的解决方案可能让故事停在第一句。先复述你听到的部分，给对方留出纠正和补充的机会。", "朋友说“做了两周又要重来”。试着接一句：“两周的心血像是白费了，你最难受的是这个吗？”", "写一段两行对话。第一行是朋友的烦恼，第二行是你的回应，暂时不出主意。", "试着删去“你应该”。对方还能顺着你的回应往下讲吗？", "朋友喊累时，先别急着出主意"], ["020", "职场沟通", "00–03", "模拟工作交接", "一句“把数据发我”，藏着几个坑？", "同一张报表，财务关心到账，运营关心下单。接任务时先问数据用来决定什么，再核实范围和交付时间。", "“明早开店会要排班，我按近四周每小时到店人数统计，今晚六点发，合适吗？”", "把一条含糊的工作消息改成一段可以直接发出去的确认信息。", "用途、口径和截止时间，接收者能从消息里圈出来吗？", "做报表前，先问这三个问题"], ["007", "有效提问", "00–09", "拆解一次误会", "对方没回，等于不同意吗？", "消息已读是能看到的事。“他不同意”是其中一种解释。补足信息的提问，能让你在做决定之前先验证猜测。", "“你为什么反对？”换成“上次提的两个选项，你现在更倾向哪个？还有别的考虑吗？”", "写出一个最近的猜测，再写一个能检验它的问题。", "如果对方其实赞同，这个问题也能让他自然回答吗？", "已读没回之后，别替对方写答案"], ["014", "非暴力沟通", "13–20", "做一次现场记录", "摄像机拍得到“不尊重”吗？", "评价把许多细节压成一个结论。想谈清一件事，可以先用双方都能核对的动作、时间和次数开头。", "“你不尊重人” → “刚才我介绍预算时，你两次在我说完前开始介绍进度。”", "用摄像机视角写一件不愉快的小事，再单独写下你当时的感受。", "把感受遮住，前半句还包含对动机的推测吗？", "发生了什么，和我怎么想，分两行写"], ["019", "亲子沟通", "00–03", "设计一次暂停", "快要脱口而出的那句话", "着急和开口之间可以有一点间隔。先觉察自己的反应，再决定此刻需要说什么。可以拿家里的一个小场景预演。", "孩子碰翻水杯。先停一下：“我有点急。我们先把桌子擦干，再看看书有没有湿。”", "写出你下意识会说的一句话，再给自己设计一个暂停动作和一句替代说法。", "替代说法能让孩子知道眼下可以一起做什么吗？", "水杯打翻后的头三秒"], ["001", "沟通与反馈", "01:15–01:29", "做一次小实验", "说完以后，对方听到了什么？", "表达完自己的想法，听一下对方准备怎样做。对方的反馈能让双方在行动前发现理解上的差异。", "两个人都答应“早点出门”，一个想七点，一个想八点。问一句“咱们几点在楼下碰头？”", "今天找一次约定，请对方说说具体安排。记录你原先的理解和对方的回答。", "两人的理解有什么相同和不同？下次准备怎样确认？", "我们都说早点，结果差了一小时"]];
+const $=id=>document.getElementById(id);
+const view=$('view');
+const tabs=['今日','课程','记录','创作'];
+const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const key='KnowledgeHub.study.v2';
+const day=(d=new Date())=>[d.getFullYear(),d.getMonth()+1,d.getDate()].join('-');
+const uid=()=>Date.now()+'-'+Math.random().toString(36).slice(2);
+const valid=c=>c&&['id','lesson','title','idea','example','question','source'].every(k=>typeof c[k]==='string'&&c[k].trim());
+let state={cards:[],entries:[],drafts:{},posts:[]};
+let ready=true;
+const core=lessons.map(([number,lesson,time,task,title,idea,example,question,check,headline])=>({
+ id:number==='001'?'communication-001-feedback':'comm-'+number,lesson,title,idea,example,question,check,task,headline,
+ source:'沟通课 · 第 '+Number(number)+' 课 · '+time+(number==='001'?'':' 分钟')+'。依据未校对笔记整理，场景为自拟练习。'
+}));
+function message(text){$('notice').textContent=text}
+function persist(next){
  try{
- localStorage.setItem(key,note.value);
- saved=note.value;note.defaultValue=saved;warning='';
- }catch{warning='保存失败，请导出文本留存。'}
- render();
-};
-el('download').onclick=()=>{
- const a=document.createElement('a');
- a.href=URL.createObjectURL(new Blob([card.lesson+' · '+card.title+'\n\n'+note.value],{type:'text/plain;charset=utf-8'}));
- a.download='KnowledgeHub-我的想法.txt';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
-};
-render();
-if(embedded && /^https?:$/.test(location.protocol)){
- el('network').hidden=false;
- el('check').onclick=async()=>{
-  const button=el('check'), result=el('result'), times=[];
-  button.disabled=true;
-  for(let i=1;i<=5;i++){
-   result.textContent='正在测试 '+i+' / 5';
-   const ctrl=new AbortController(), start=performance.now();
-   const timer=setTimeout(()=>ctrl.abort(),5000);
-   try{
-    const response=await fetch(location.pathname,{cache:'no-store',signal:ctrl.signal,credentials:'omit',referrerPolicy:'no-referrer'});
-    if(response.ok && (await response.text()).includes(card.id))times.push(Math.round(performance.now()-start));
-   }catch{}finally{clearTimeout(timer)}
-   if(i<5)await new Promise(resolve=>setTimeout(resolve,1000));
-  }
-  result.textContent='成功 '+times.length+' / 5'+(times.length?' · 最慢 '+Math.max(...times)+' 毫秒':' · 请检查电脑服务和网络');
-  button.disabled=false;
- };
+  if(!ready)throw Error();
+  localStorage.setItem(key,JSON.stringify(next));
+  state=next;
+  return true;
+ }catch{message('保存失败。请先复制文字或备份记录，并检查浏览器存储权限。');return false}
 }
-}</script></html>
-
+function cards(){
+ const all=new Map();
+ for(const c of [...core,...(embedded||[]),...state.cards])if(valid(c))all.set(c.id,c);
+ return [...all.values()];
+}
+function cardById(id){return cards().find(c=>c.id===id)}
+function entries(id){return state.entries.filter(e=>e.card===id)}
+try{
+ const prior=localStorage.getItem(key);
+ if(prior)state=JSON.parse(prior);
+ else{
+  const old=JSON.parse(localStorage.getItem('KnowledgeHub.card.v1')||'null');
+  if(valid(old))state.cards.push(old);
+  const ids=new Set([...cards().map(c=>c.id),'public-demo-one-sentence']);
+  for(const id of ids){
+   const text=localStorage.getItem('KnowledgeHub.v1.'+id);
+   if(text)state.entries.push({id:uid(),card:id,title:cardById(id)?.title||'旧版随手记',text,date:'旧版',type:'心得'});
+  }
+  persist(state);
+ }
+}catch{ready=false;message('浏览器存储读取失败，请检查权限。')}
+function daily(){
+ const list=cards();
+ const date=new Date();
+ const start=Math.floor(Date.UTC(date.getFullYear(),date.getMonth(),date.getDate())/86400000)%list.length;
+ const order=list.slice(start).concat(list.slice(0,start));
+ return order.find(c=>!entries(c.id).length)||order[0];
+}
+let current=state.drafts.active&&cardById(state.drafts.active)&&state.drafts['note:'+state.drafts.active]?cardById(state.drafts.active):daily();
+function download(name,content,type='text/plain;charset=utf-8'){
+ const link=document.createElement('a');
+ link.href=URL.createObjectURL(new Blob([content],{type}));
+ link.download=name;
+ link.click();
+ setTimeout(()=>URL.revokeObjectURL(link.href),30000);
+}
+function bind(id,fn){$(id).onclick=fn}
+function openTab(tab){
+ if(!ready&&$('note')?.value){message('请先复制未保存的文字。');return}
+ if(ready)message('');
+ const total=cards().filter(c=>entries(c.id).length).length;
+ $('score').textContent=total+' 课已练 · '+state.entries.length+' 条记录';
+ $('nav').innerHTML=tabs.map((t,i)=>'<button class="'+(i===tab?'on':'')+'">'+t+'</button>').join('');
+ [...$('nav').children].forEach((b,i)=>b.onclick=()=>{if(!i)current=cardById(state.drafts.active)||daily();openTab(i)});
+ view.innerHTML='';
+ [study,catalog,historyView,studio][tab]();
+ window.scrollTo(0,0);
+}
+function go(c){current=c;openTab(0)}
+function study(){
+ const c=current, previous=entries(c.id), done=cards().filter(x=>entries(x.id).length).length;
+ const draftKey='note:'+c.id;
+ const today=state.entries.filter(e=>e.date===day()).length;
+ view.innerHTML=`
+ <div class="row"><b>${today?'今天已提交 '+today+' 次':'今天练一题'}</b><small>已练 ${done} / ${cards().length} 课</small></div>
+ <progress value="${done}" max="${cards().length}"></progress>
+ <article><small>${escapeHTML(c.lesson)}　·　${escapeHTML(c.task||'随手练习')}</small>
+ <h1>${escapeHTML(c.title)}</h1><div class="text">${escapeHTML(c.idea)}</div>
+ <aside><b>场景</b>${escapeHTML(c.example)}</aside></article>
+ <div class="row"><details><summary>课程出处</summary>${escapeHTML(c.source)}</details><button class="link" id="next">换一课 →</button></div>
+ <h2>${previous.length?'再试一次':'动手练习'}</h2>
+ <p>${escapeHTML(c.question)}</p>
+ <div class="row"><select id="type" aria-label="记录类型"><option>作业</option><option>心得</option><option>实践反馈</option></select><small id="hint"></small></div>
+ <textarea id="note" rows="4" aria-label="我的回答" placeholder="用自己的话写下来，也可以用输入法语音记录"></textarea>
+ <button id="save" style="width:100%">${previous.length?'追加一条记录':'提交并完成本课'}</button>
+ <div id="result"></div><h3 style="margin-top:22px">本课记录 · ${previous.length}</h3>`;
+ $('note').value=state.drafts[draftKey]||'';
+ $('type').value=state.drafts['type:'+c.id]||'作业';
+ $('save').disabled=!$('note').value.trim();
+ $('note').oninput=$('type').onchange=()=>{
+  const value=$('note').value;
+  $('save').disabled=!value.trim();
+  const drafts={...state.drafts,[draftKey]:value,['type:'+c.id]:$('type').value,active:value?c.id:null};
+  $('hint').textContent=persist({...state,drafts})&&value?'草稿已存':'';
+ };
+ bind('next',()=>{
+  const list=cards();
+  go(list[(list.findIndex(x=>x.id===c.id)+1)%list.length]);
+ });
+ bind('save',()=>{
+  const text=$('note').value.trim();
+  if(!text)return;
+  const entry={id:uid(),card:c.id,title:c.title,date:day(),time:new Date().toLocaleTimeString('zh-CN'),text,type:$('type').value};
+  const drafts={...state.drafts,[draftKey]:'',active:null};
+  if(!persist({...state,entries:[entry,...state.entries],drafts}))return;
+  go(c);
+  $('result').innerHTML=`<div class="box"><h3>已保存第 ${previous.length+1} 条 · ${escapeHTML(c.lesson)}</h3>
+  <p>${escapeHTML(c.check||'下一次，你想做出什么改变？')}</p><button id="create">把这条写成图文</button> <button class="link" id="more">继续学习</button></div>`;
+  bind('create',()=>compose(entry));
+  bind('more',()=>go(daily()));
+  $('result').scrollIntoView({block:'center'});
+ });
+ previous.forEach(addEntry);
+}
+function addEntry(e){
+ const box=document.createElement('div');
+ box.className='box';
+ box.innerHTML=`<small>${escapeHTML(e.date)} ${escapeHTML(e.time)} · ${escapeHTML(e.type)}</small>
+ <h3>${escapeHTML(e.title)}</h3><p class="text">${escapeHTML(e.text)}</p>
+ <button class="secondary">写成图文</button> <button class="link">导出文本</button>`;
+ box.children[3].onclick=()=>compose(e);
+ box.children[4].onclick=()=>download(e.date+'-记录.txt',e.title+'\n'+e.text);
+ const c=cardById(e.card);
+ if(c){
+  const b=document.createElement('button');b.textContent='再练一次';b.className='link';b.onclick=()=>go(c);box.append(b);
+ }
+ view.append(box);
+}
+function catalog(){
+ view.innerHTML='<h2>我的课程</h2><p>按自己的进度选课，随时回来补写。</p><label>导入学习卡 <input type="file" id="pick" accept=".json"></label>';
+ $('pick').onchange=async e=>{
+  try{
+   const c=JSON.parse((await e.target.files[0].text()).replace(/^\uFEFF/,''));
+   if(!valid(c))throw Error();
+   if(cardById(c.id)&&!confirm('更新这张同编号卡片？历次记录会保留。'))return;
+   if(persist({...state,cards:[...state.cards.filter(x=>x.id!==c.id),c]}))go(c);
+  }catch{message('导入失败，请选择制卡工具生成的 JSON。')}
+ };
+ for(const c of cards()){
+  const box=document.createElement('div');
+  box.className='box';
+  const n=entries(c.id).length;
+  box.innerHTML=`<small>${escapeHTML(c.lesson)} · ${n?'已提交 '+n+' 次':'待练习'}${state.drafts['note:'+c.id]?' · 有草稿':''}</small><h3>${escapeHTML(c.title)}</h3>
+  <button>${n?'复习与记录':'去练习'}</button> <button class="link">下载卡片</button>`;
+  box.children[2].onclick=()=>go(c);
+  box.children[3].onclick=()=>download('card-'+c.id+'.json',JSON.stringify(c,null,2),'application/json');
+  view.append(box);
+ }
+ if(embedded){
+  view.insertAdjacentHTML('beforeend','<a download="KnowledgeHub.html" href="index.html">下载离线网页</a> <button id="test" class="secondary">测试连接</button>');
+  bind('test',async()=>{
+   const b=$('test');b.disabled=true;
+   let count=0;
+   for(let i=1;i<=5;i++){
+    b.textContent='测试中 '+i+'/5';
+    const ctrl=new AbortController(),timer=setTimeout(()=>ctrl.abort(),5000);
+    try{const r=await fetch(location.pathname,{cache:'no-store',signal:ctrl.signal});if(r.ok&&(await r.text()).includes('KnowledgeHub'))count++}catch{}finally{clearTimeout(timer)}
+   }
+   b.textContent='成功 '+count+'/5';b.disabled=false;
+  });
+ }
+}
+function historyView(){
+ view.innerHTML='<div class="row"><h2>学习记录</h2><button id="backup" class="secondary">备份全部</button></div><p>按提交时间倒序排列。备份含私人内容。</p>';
+ bind('backup',()=>download('KnowledgeHub-'+day()+'.json',JSON.stringify(state,null,2),'application/json'));
+ if(!state.entries.length)view.insertAdjacentHTML('beforeend','<p>完成第一条练习后，在这里回看。</p>');
+ state.entries.forEach(addEntry);
+}
+function compose(entry){
+ openTab(3);
+ editPost(entry,state.posts.find(p=>p.entry===entry.id));
+}
+function studio(){
+ view.innerHTML='<h2>创作手记</h2><p>选一条作业，写成一篇能分享的图文。</p>';
+ const c=core[0];
+ const example={id:'example',card:c.id,title:c.title,text:'等回复时，可以先想清楚：我在等这条消息做什么决定？如果是订位，把订位时间说清楚，就给了对方一个能回答的问题。'};
+ const sample=document.createElement('button');
+ sample.textContent='打开示范稿 · 等回复的焦虑';
+ sample.onclick=()=>editPost(example,state.posts.find(p=>p.entry==='example'));
+ view.append(sample);
+ for(const p of state.posts){
+  const box=document.createElement('div');box.className='box';
+  box.innerHTML=`<small>${p.published?'已标记发布':'草稿'} · ${escapeHTML(p.date)}</small><h3>${escapeHTML(p.title)}</h3><button>继续编辑</button>`;
+  box.lastChild.onclick=()=>editPost(state.entries.find(e=>e.id===p.entry)||example,p);
+  view.append(box);
+ }
+ if(state.entries.length)view.insertAdjacentHTML('beforeend','<h3>从我的记录开始</h3>');
+ state.entries.forEach(addEntry);
+}
+function editPost(entry,post){
+ const c=cardById(entry.card);
+ const initial=post||{entry:entry.id,title:c?.headline||entry.title,
+  body:[c?.example,'我的练习',entry.text,c?.check,'#沟通练习 #日常观察'].filter(Boolean).join('\n\n'),published:false,url:''};
+ view.innerHTML=`<h2>图文编辑</h2><label>标题<input type="text" id="headline"></label>
+ <label>正文<textarea id="body" rows="10"></textarea></label>
+ <small>发布前核对事实和个人信息，示例场景请标明为举例。</small>
+ <div class="row"><button id="copy">复制全文</button><button class="secondary" id="cover">下载封面</button><button class="link" id="export">导出长文</button></div>
+ <div class="box"><label>作品链接（选填）<input type="text" id="url" placeholder="发布后粘贴链接"></label>
+ <label><input type="checkbox" id="published"> 我已在平台发布</label><p id="stored"></p></div>
+ <button id="back" class="secondary">返回创作列表</button>`;
+ for(const k of ['headline','body','url'])$(k).value=k==='headline'?initial.title:initial[k];
+ $('published').checked=initial.published;
+ function savePost(){
+  const value={entry:entry.id,title:$('headline').value,body:$('body').value,url:$('url').value,published:$('published').checked,date:day()};
+  const ok=persist({...state,posts:[value,...state.posts.filter(p=>p.entry!==entry.id)]});
+  $('stored').textContent=ok?'已保存在本机':'保存失败，请导出';
+ }
+ for(const k of ['headline','body','url','published'])$(k).oninput=savePost;
+ savePost();
+ const full=()=>$('headline').value+'\n\n'+$('body').value;
+ bind('copy',async()=>{
+  try{await navigator.clipboard.writeText(full());message('已复制，可粘贴到发布平台。')}
+  catch{const t=document.createElement('textarea');t.value=full();view.prepend(t);t.select();message('长按选中的文字复制。')}
+ });
+ bind('export',()=>download('图文-'+day()+'.md','# '+full()));
+ bind('cover',()=>{
+  const title=$('headline').value.trim();
+  if(!title||Array.from(title).length>48){message('封面标题请控制在 1 到 48 字。');return}
+  const canvas=document.createElement('canvas');
+  canvas.width=1080;canvas.height=1440;
+  const ctx=canvas.getContext('2d');
+  ctx.fillStyle='#124d40';ctx.fillRect(0,0,1080,1440);
+  ctx.fillStyle='#f6d189';ctx.fillRect(85,168,115,10);
+  ctx.font='44px sans-serif';ctx.fillText('日 常 练 习',85,130);
+  ctx.fillStyle='#fff8e9';ctx.font='bold 96px sans-serif';
+  const chars=Array.from(title);
+  for(let i=0;i<chars.length;i+=8)ctx.fillText(chars.slice(i,i+8).join(''),85,460+16*i,915);
+  ctx.fillStyle='#f6d189';ctx.font='40px sans-serif';ctx.fillText(c?.lesson||'我的观察',85,1320,900);
+  canvas.toBlob(blob=>blob?download('封面.png',blob,'image/png'):message('封面生成失败'));
+ });
+ bind('back',()=>openTab(3));
+ window.scrollTo(0,0);
+}
+if(!embedded&&'serviceWorker' in navigator&&window.isSecureContext){
+ navigator.serviceWorker.register('./sw.js').then(()=>navigator.serviceWorker.ready)
+ .then(()=>$('offline').textContent='离线缓存已就绪').catch(()=>$('offline').textContent='离线缓存失败，请联网重试');
+}
+openTab(0);
+</script></html>
